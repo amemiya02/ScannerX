@@ -9,9 +9,9 @@
 扫描、裁剪、文字识别、PDF 处理，iOS 与 Android 均为纯原生应用。<br>
 没有账号，没有云端，没有广告，没有跟踪。
 
-[![Release](https://img.shields.io/github/v/release/amemiya02/ScannerX?color=3b51e0&label=release)](https://github.com/amemiya02/ScannerX/releases/latest)
+[![Release](https://img.shields.io/github/v/release/amemiya02/ScannerX?color=17171a&label=release)](https://github.com/amemiya02/ScannerX/releases/latest)
 [![Android CI](https://github.com/amemiya02/ScannerX/actions/workflows/android.yml/badge.svg)](https://github.com/amemiya02/ScannerX/actions/workflows/android.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-3b51e0.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-17171a.svg)](LICENSE)
 ![iOS 27+](https://img.shields.io/badge/iOS-27%2B-000000?logo=apple&logoColor=white)
 ![Android 10+](https://img.shields.io/badge/Android-10%2B-34a853?logo=android&logoColor=white)
 ![Swift 6](https://img.shields.io/badge/Swift-6-f05138?logo=swift&logoColor=white)
