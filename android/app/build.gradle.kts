@@ -32,7 +32,7 @@ if (!hasReleaseKey) {
 }
 // 版本号只在这里写一次；versionCode 由它推出：major*10000 + minor*100 + patch（0.1.0 → 100）。
 // 两个 -P 参数只用于在本机验证升级安装流程。
-val appVersionName = providers.gradleProperty("scannerx.versionName").orNull ?: "0.1.0"
+val appVersionName = providers.gradleProperty("scannerx.versionName").orNull ?: "0.1.1"
 val appVersionCode = providers.gradleProperty("scannerx.versionCode").orNull?.toInt()
     ?: appVersionName.split(".").map { it.toInt() }.let { (major, minor, patch) ->
         require(minor in 0..99 && patch in 0..99) { "minor and patch must be 0..99: $appVersionName" }

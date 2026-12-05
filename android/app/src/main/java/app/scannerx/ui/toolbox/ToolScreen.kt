@@ -52,6 +52,7 @@ import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.FolderOpen
 import androidx.compose.material.icons.outlined.Image
+import androidx.compose.material.icons.outlined.PictureAsPdf
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material.icons.rounded.Add
@@ -188,13 +189,7 @@ private val Tool.actionTitle: Int
 @Composable
 private fun Form(model: ToolViewModel) {
     val tool = model.tool
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).padding(top = 4.dp, bottom = 24.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(bottom = 20.dp)) {
-            ToolIcon(tool, 48)
-            Spacer(Modifier.width(14.dp))
-            Text(stringResource(tool.description), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
-
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).padding(top = 12.dp, bottom = 24.dp)) {
         SectionLabel(stringResource(if (tool == Tool.FROM_IMAGES) R.string.tool_images else R.string.tool_files))
         CardSurface(Modifier.fillMaxWidth()) {
             Column {
@@ -207,7 +202,7 @@ private fun Form(model: ToolViewModel) {
                         onDown = if (tool.multipleInputs && index < model.inputs.lastIndex) ({ model.move(index, index + 1) }) else null,
                         showOrder = tool.multipleInputs,
                     )
-                    Box(Modifier.padding(start = 64.dp).fillMaxWidth().height(1.dp).background(MaterialTheme.colorScheme.outlineVariant))
+                    Box(Modifier.padding(start = 64.dp).fillMaxWidth().height(0.5.dp).background(MaterialTheme.colorScheme.outlineVariant))
                 }
                 AddInput(model)
             }
@@ -235,7 +230,7 @@ private fun Form(model: ToolViewModel) {
                 Spacer(Modifier.height(24.dp))
                 SectionLabel(stringResource(R.string.compress_level))
                 Segments(CompressionLevel.entries, model.level, { it.title }) { model.level = it }
-                Hint(stringResource(R.string.compress_hint, stringResource(model.level.detail)))
+                Hint(stringResource(model.level.detail))
             }
             Tool.ENCRYPT, Tool.DECRYPT -> {
                 Spacer(Modifier.height(24.dp))
@@ -250,7 +245,6 @@ private fun Form(model: ToolViewModel) {
                     shape = MaterialTheme.shapes.medium,
                     modifier = Modifier.fillMaxWidth(),
                 )
-                if (tool == Tool.ENCRYPT) Hint(stringResource(R.string.password_note))
             }
             Tool.WATERMARK -> {
                 Spacer(Modifier.height(24.dp))
@@ -271,20 +265,6 @@ private fun Form(model: ToolViewModel) {
     }
 }
 
-private val Tool.description: Int
-    get() = when (this) {
-        Tool.MERGE -> R.string.tool_merge_description
-        Tool.SPLIT -> R.string.tool_split_description
-        Tool.ORGANIZE -> R.string.tool_organize_description
-        Tool.COMPRESS -> R.string.tool_compress_description
-        Tool.ENCRYPT -> R.string.tool_encrypt_description
-        Tool.DECRYPT -> R.string.tool_decrypt_description
-        Tool.WATERMARK -> R.string.tool_watermark_description
-        Tool.TO_IMAGES -> R.string.tool_to_images_description
-        Tool.FROM_IMAGES -> R.string.tool_from_images_description
-        Tool.EXTRACT_TEXT -> R.string.tool_extract_text_description
-    }
-
 @Composable
 private fun Hint(text: String) {
     Text(text, Modifier.padding(start = 4.dp, top = 10.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -294,14 +274,14 @@ private fun Hint(text: String) {
 private fun InputRow(input: InputFile, isImage: Boolean, onRemove: () -> Unit, onUp: (() -> Unit)?, onDown: (() -> Unit)?, showOrder: Boolean) {
     Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 4.dp, top = 10.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(
-            Modifier.size(36.dp).clip(MaterialTheme.shapes.small).background(MaterialTheme.colorScheme.errorContainer.copy(alpha = if (isImage) 0f else 1f)),
+            Modifier.size(36.dp).clip(MaterialTheme.shapes.small).background(MaterialTheme.colorScheme.surfaceContainerHigh),
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                if (isImage) Icons.Outlined.Image else Icons.Rounded.PictureAsPdf,
+                if (isImage) Icons.Outlined.Image else Icons.Outlined.PictureAsPdf,
                 null,
                 Modifier.size(20.dp),
-                tint = if (isImage) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.error,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
         Spacer(Modifier.width(12.dp))
@@ -347,11 +327,11 @@ private fun AddInput(model: ToolViewModel) {
                 .padding(horizontal = 16.dp, vertical = 16.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Box(Modifier.size(36.dp).clip(MaterialTheme.shapes.small).background(MaterialTheme.colorScheme.primaryContainer), contentAlignment = Alignment.Center) {
+            Box(Modifier.size(36.dp).clip(MaterialTheme.shapes.small).background(MaterialTheme.colorScheme.primary), contentAlignment = Alignment.Center) {
                 if (model.loading) {
-                    CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
+                    CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp, color = MaterialTheme.colorScheme.onPrimary)
                 } else {
-                    Icon(Icons.Rounded.Add, null, Modifier.size(20.dp), tint = MaterialTheme.colorScheme.primary)
+                    Icon(Icons.Rounded.Add, null, Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onPrimary)
                 }
             }
             Spacer(Modifier.width(12.dp))
@@ -362,7 +342,6 @@ private fun AddInput(model: ToolViewModel) {
                     else -> stringResource(R.string.input_add_file)
                 },
                 style = MaterialTheme.typography.titleSmall,
-                color = MaterialTheme.colorScheme.primary,
             )
         }
         DropdownMenu(menu, onDismissRequest = { menu = false }, shape = MaterialTheme.shapes.medium) {
@@ -505,8 +484,8 @@ private fun ResultView(model: ToolViewModel, result: ToolResult, onOpenDocument:
     }
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).padding(top = 12.dp, bottom = 28.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        Box(Modifier.size(72.dp).clip(CircleShape).background(Color(0xFF16A36A).copy(alpha = 0.14f)), contentAlignment = Alignment.Center) {
-            Icon(Icons.Rounded.Check, null, Modifier.size(36.dp), tint = Color(0xFF16A36A))
+        Box(Modifier.size(64.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primary), contentAlignment = Alignment.Center) {
+            Icon(Icons.Rounded.Check, null, Modifier.size(32.dp), tint = MaterialTheme.colorScheme.onPrimary)
         }
         Spacer(Modifier.height(16.dp))
         Text(stringResource(R.string.result_done), style = MaterialTheme.typography.headlineSmall)
@@ -523,7 +502,7 @@ private fun ResultView(model: ToolViewModel, result: ToolResult, onOpenDocument:
                         result.files.take(5).forEach { file ->
                             Row(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
                                 val pdf = file.extension == "pdf"
-                                Icon(if (pdf) Icons.Rounded.PictureAsPdf else Icons.Outlined.Image, null, tint = if (pdf) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant)
+                                Icon(if (pdf) Icons.Outlined.PictureAsPdf else Icons.Outlined.Image, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                                 Spacer(Modifier.width(12.dp))
                                 Text(file.name, Modifier.weight(1f), style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
                                 Spacer(Modifier.width(8.dp))

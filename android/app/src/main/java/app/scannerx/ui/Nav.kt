@@ -3,9 +3,13 @@ package app.scannerx.ui
 import androidx.compose.ui.res.stringResource
 import app.scannerx.R
 import app.scannerx.ui.update.UpdateDialog
+import androidx.compose.animation.AnimatedContentTransitionScope
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.CubicBezierEasing
+import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.background
@@ -31,6 +35,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.NavBackStackEntry
+import androidx.navigation.NavGraphBuilder
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -57,6 +65,23 @@ import kotlinx.serialization.Serializable
 @Serializable data class ToolRoute(val tool: String)
 @Serializable object SettingsRoute
 
+// 进入：新页面从右侧整页推入，底下的页面向左错开一点；返回时反过来。
+private const val PUSH_MS = 340
+private const val PARALLAX = 4
+private val Glide = CubicBezierEasing(0.2f, 0.9f, 0.1f, 1f)
+private typealias Scope = AnimatedContentTransitionScope<NavBackStackEntry>
+private val Scope.push: EnterTransition get() = slideInHorizontally(tween(PUSH_MS, easing = Glide)) { it }
+private val Scope.cover: ExitTransition get() = slideOutHorizontally(tween(PUSH_MS, easing = Glide)) { -it / PARALLAX }
+private val Scope.uncover: EnterTransition get() = slideInHorizontally(tween(PUSH_MS, easing = Glide)) { -it / PARALLAX }
+private val Scope.pop: ExitTransition get() = slideOutHorizontally(tween(PUSH_MS, easing = Glide)) { it }
+
+/** 每个页面底下垫一层不透明背景和阴影：滑动时上层页面的左边缘清楚可见。 */
+private inline fun <reified T : Any> NavGraphBuilder.screen(noinline content: @Composable (NavBackStackEntry) -> Unit) {
+    composable<T> { entry ->
+        Box(Modifier.fillMaxSize().shadow(16.dp).background(MaterialTheme.colorScheme.background)) { content(entry) }
+    }
+}
+
 @Composable
 fun ScannerXRoot() {
     val navController = rememberNavController()
@@ -65,13 +90,17 @@ fun ScannerXRoot() {
         NavHost(
             navController = navController,
             startDestination = HomeRoute,
-            enterTransition = { slideInHorizontally(tween(280)) { it / 8 } + fadeIn(tween(220)) },
-            exitTransition = { fadeOut(tween(140)) },
-            popEnterTransition = { fadeIn(tween(220)) },
-            popExitTransition = { slideOutHorizontally(tween(240)) { it / 8 } + fadeOut(tween(180)) },
+            enterTransition = { push },
+            exitTransition = { cover },
+            popEnterTransition = { uncover },
+            popExitTransition = { pop },
+            // 返回手势跟手：不设置这两项时，Navigation 默认把页面缩小到 70%，松手后再跳到普通的返回动画。
+            predictivePopEnterTransition = { _ -> slideInHorizontally(tween(PUSH_MS, easing = LinearEasing)) { -it / PARALLAX } },
+            predictivePopExitTransition = { _ -> slideOutHorizontally(tween(PUSH_MS, easing = LinearEasing)) { it } },
+            sizeTransform = null,
         ) {
-            composable<HomeRoute> { HomeScreen(navController) }
-            composable<DocumentRoute> { entry ->
+            screen<HomeRoute> { HomeScreen(navController) }
+            screen<DocumentRoute> { entry ->
                 val route = entry.toRoute<DocumentRoute>()
                 DocumentScreen(
                     documentId = route.id,
@@ -80,7 +109,7 @@ fun ScannerXRoot() {
                     onOpenText = { navController.navigate(TextRoute(route.id)) },
                 )
             }
-            composable<PageRoute> { entry ->
+            screen<PageRoute> { entry ->
                 val route = entry.toRoute<PageRoute>()
                 PageScreen(
                     documentId = route.documentId,
@@ -89,9 +118,9 @@ fun ScannerXRoot() {
                     onCrop = { navController.navigate(CropRoute(it)) },
                 )
             }
-            composable<CropRoute> { entry -> CropScreen(entry.toRoute<CropRoute>().pageId, onDone = navController::popBackStack) }
-            composable<TextRoute> { entry -> TextScreen(entry.toRoute<TextRoute>().documentId, onBack = navController::popBackStack) }
-            composable<ToolRoute> { entry ->
+            screen<CropRoute> { entry -> CropScreen(entry.toRoute<CropRoute>().pageId, onDone = navController::popBackStack) }
+            screen<TextRoute> { entry -> TextScreen(entry.toRoute<TextRoute>().documentId, onBack = navController::popBackStack) }
+            screen<ToolRoute> { entry ->
                 ToolScreen(
                     tool = Tool.valueOf(entry.toRoute<ToolRoute>().tool),
                     onBack = navController::popBackStack,
@@ -100,7 +129,7 @@ fun ScannerXRoot() {
                     },
                 )
             }
-            composable<SettingsRoute> { SettingsScreen(onBack = navController::popBackStack) }
+            screen<SettingsRoute> { SettingsScreen(onBack = navController::popBackStack) }
         }
         ProgressOverlay(progress)
         UpdateDialog()
@@ -114,14 +143,16 @@ private fun HomeScreen(navController: NavHostController) {
         navigationBarItemColors = NavigationBarItemDefaults.colors(
             selectedIconColor = MaterialTheme.colorScheme.primary,
             selectedTextColor = MaterialTheme.colorScheme.primary,
-            indicatorColor = MaterialTheme.colorScheme.primaryContainer,
+            indicatorColor = MaterialTheme.colorScheme.surfaceContainerHighest,
             unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
             unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
         ),
         navigationRailItemColors = NavigationRailItemDefaults.colors(
             selectedIconColor = MaterialTheme.colorScheme.primary,
             selectedTextColor = MaterialTheme.colorScheme.primary,
-            indicatorColor = MaterialTheme.colorScheme.primaryContainer,
+            indicatorColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+            unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+            unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
         ),
     )
     NavigationSuiteScaffold(
@@ -141,15 +172,21 @@ private fun HomeScreen(navController: NavHostController) {
                 colors = itemColors,
             )
         },
+        navigationSuiteColors = NavigationSuiteDefaults.colors(
+            navigationBarContainerColor = MaterialTheme.colorScheme.background,
+            navigationRailContainerColor = MaterialTheme.colorScheme.background,
+        ),
         containerColor = MaterialTheme.colorScheme.background,
     ) {
-        if (tab == 0) {
+        Crossfade(tab, animationSpec = tween(180), label = "tab") { current ->
+        if (current == 0) {
             LibraryScreen(
                 onOpenDocument = { navController.navigate(DocumentRoute(it)) },
                 onOpenSettings = { navController.navigate(SettingsRoute) },
             )
         } else {
             ToolboxScreen(onOpenTool = { navController.navigate(ToolRoute(it.name)) })
+        }
         }
     }
 }

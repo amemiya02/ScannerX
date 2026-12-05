@@ -50,6 +50,7 @@ struct DocumentDetailView: View {
                 } actions: {
                     Button("Scan") { captureSource = .scan }
                         .buttonStyle(.glassProminent)
+                        .foregroundStyle(Color.onBrand)
                 }
             }
         }
@@ -83,6 +84,7 @@ struct DocumentDetailView: View {
             ToolbarItem(placement: .bottomBar) {
                 Button("Export", systemImage: "square.and.arrow.up") { showExport = true }
                     .buttonStyle(.glassProminent)
+                    .foregroundStyle(Color.onBrand)
                     .disabled(pages.isEmpty)
             }
         }
@@ -176,14 +178,10 @@ struct ExportSheet: View {
                         Picker("Quality", selection: $quality) {
                             ForEach(ExportQuality.allCases) { Text($0.title).tag($0) }
                         }
-                        Toggle("Searchable PDF", isOn: $searchable)
-                    } footer: {
-                        Text("Adds an invisible layer of recognized text, so the PDF can be searched, selected, and copied.")
+                        Toggle("Searchable PDF", isOn: $searchable).tint(Color.switchOn)
                     }
-                case .images:
-                    Section {} footer: { Text("Each page is exported as a JPEG image.") }
-                case .text:
-                    Section {} footer: { Text("Exports the recognized text of every page as plain text.") }
+                case .images, .text:
+                    EmptyView()
                 }
             }
             .navigationTitle("Export")
@@ -194,7 +192,7 @@ struct ExportSheet: View {
                 } label: {
                     Group {
                         if isWorking {
-                            ProgressView().tint(.white)
+                            ProgressView().tint(Color.onBrand)
                         } else {
                             Text("Export and share").font(.headline)
                         }
@@ -203,6 +201,7 @@ struct ExportSheet: View {
                     .padding(.vertical, 6)
                 }
                 .buttonStyle(.glassProminent)
+                .foregroundStyle(Color.onBrand)
                 .controlSize(.large)
                 .disabled(isWorking)
                 .padding(.horizontal, 20)

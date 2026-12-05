@@ -93,14 +93,14 @@ struct CropView: View {
                 path.addLines(points)
                 path.closeSubpath()
             }
-            .stroke(Color.accentColor, style: StrokeStyle(lineWidth: 2, lineJoin: .round))
+            .stroke(.white, style: StrokeStyle(lineWidth: 2, lineJoin: .round))
             .allowsHitTesting(false)
 
             ForEach(0..<4, id: \.self) { index in
                 Circle()
                     .fill(.white)
                     .frame(width: activeCorner == index ? 14 : 22, height: activeCorner == index ? 14 : 22)
-                    .overlay { Circle().strokeBorder(Color.accentColor, lineWidth: 2.5) }
+                    .overlay { Circle().strokeBorder(.black.opacity(0.12), lineWidth: 1) }
                     .shadow(color: .black.opacity(0.35), radius: 4, y: 1)
                     .frame(width: 52, height: 52)
                     .contentShape(.circle)
@@ -143,7 +143,7 @@ struct CropView: View {
             .clipShape(.circle)
             .overlay {
                 Circle().strokeBorder(.white, lineWidth: 2)
-                Circle().fill(Color.accentColor).frame(width: 6, height: 6)
+                Circle().fill(.white).frame(width: 6, height: 6).overlay { Circle().strokeBorder(.black.opacity(0.6), lineWidth: 1) }
             }
             .shadow(color: .black.opacity(0.4), radius: 10, y: 4)
             .position(x: x, y: y)

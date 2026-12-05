@@ -64,6 +64,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.FloatingActionButtonDefaults
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -79,7 +85,6 @@ import app.scannerx.repository
 import app.scannerx.ui.common.EmptyState
 import app.scannerx.ui.common.PageImage
 import app.scannerx.ui.common.Paper
-import app.scannerx.ui.common.Pill
 import app.scannerx.ui.common.formatDate
 import app.scannerx.ui.common.rememberImportActions
 import app.scannerx.ui.common.shareFiles
@@ -117,15 +122,17 @@ fun LibraryScreen(onOpenDocument: (String) -> Unit, onOpenSettings: () -> Unit) 
                 text = { Text(stringResource(R.string.library_scan)) },
                 containerColor = MaterialTheme.colorScheme.primary,
                 contentColor = MaterialTheme.colorScheme.onPrimary,
+                shape = CircleShape,
+                elevation = FloatingActionButtonDefaults.elevation(defaultElevation = 4.dp, pressedElevation = 2.dp),
             )
         },
     ) { padding ->
         LazyVerticalGrid(
             columns = GridCells.Adaptive(152.dp),
             modifier = Modifier.fillMaxSize().padding(padding).windowInsetsPadding(WindowInsets.statusBars),
-            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 104.dp),
-            horizontalArrangement = Arrangement.spacedBy(16.dp),
-            verticalArrangement = Arrangement.spacedBy(20.dp),
+            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 112.dp),
+            horizontalArrangement = Arrangement.spacedBy(14.dp),
+            verticalArrangement = Arrangement.spacedBy(22.dp),
         ) {
             item(key = "header", span = { GridItemSpan(maxLineSpan) }, contentType = "header") {
                 Header(
@@ -145,14 +152,13 @@ fun LibraryScreen(onOpenDocument: (String) -> Unit, onOpenSettings: () -> Unit) 
                     EmptyState(
                         icon = Icons.Rounded.DocumentScanner,
                         title = stringResource(R.string.library_empty_title),
-                        message = stringResource(R.string.library_empty_message),
-                        modifier = Modifier.padding(top = 72.dp),
+                        modifier = Modifier.padding(top = 96.dp),
                     ) {
                         Button(onClick = actions.scan) { Text(stringResource(R.string.library_start_scan)) }
                     }
                 }
                 visible.isEmpty() -> item(key = "none", span = { GridItemSpan(maxLineSpan) }) {
-                    EmptyState(Icons.Rounded.Search, stringResource(R.string.library_no_results_title), stringResource(R.string.library_no_results_message), Modifier.padding(top = 72.dp))
+                    EmptyState(Icons.Rounded.Search, stringResource(R.string.library_no_results_title), Modifier.padding(top = 96.dp))
                 }
                 else -> items(visible, key = { it.document.id }, contentType = { "document" }) { document ->
                     DocumentCard(
@@ -209,7 +215,7 @@ private fun Header(
     var sortMenu by remember { mutableStateOf(false) }
     var addMenu by remember { mutableStateOf(false) }
     Column(Modifier.padding(bottom = 4.dp)) {
-        Row(Modifier.fillMaxWidth().padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth().padding(top = 12.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(stringResource(R.string.library_title), style = MaterialTheme.typography.headlineLarge, modifier = Modifier.weight(1f))
             Box {
                 IconButton(onClick = { sortMenu = true }) { Icon(Icons.AutoMirrored.Rounded.Sort, stringResource(R.string.library_sort)) }
@@ -233,14 +239,14 @@ private fun Header(
             }
             IconButton(onClick = onSettings) { Icon(Icons.Outlined.Settings, stringResource(R.string.settings_title)) }
         }
-        Spacer(Modifier.height(12.dp))
-        Surface(shape = CircleShape, color = MaterialTheme.colorScheme.surfaceContainerHigh, modifier = Modifier.fillMaxWidth().height(48.dp)) {
-            Row(Modifier.padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Rounded.Search, null, Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                Spacer(Modifier.width(10.dp))
+        Spacer(Modifier.height(14.dp))
+        Surface(shape = MaterialTheme.shapes.medium, color = MaterialTheme.colorScheme.surfaceContainerHigh, modifier = Modifier.fillMaxWidth().heightIn(min = 44.dp)) {
+            Row(Modifier.padding(start = 14.dp, end = 6.dp, top = 10.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.Rounded.Search, null, Modifier.size(19.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                Spacer(Modifier.width(8.dp))
                 Box(Modifier.weight(1f)) {
                     if (query.isEmpty()) {
-                        Text(stringResource(R.string.library_search_hint), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(stringResource(R.string.library_search_hint), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                     BasicTextField(
                         value = query,
@@ -258,7 +264,7 @@ private fun Header(
                 }
             }
         }
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(10.dp))
     }
 }
 
@@ -274,18 +280,18 @@ private fun DocumentCard(
 ) {
     var menu by remember { mutableStateOf(false) }
     // 标题和日期也属于卡片的点击区域。
-    Column(modifier.clip(MaterialTheme.shapes.medium).combinedClickable(onClick = onClick, onLongClick = { menu = true })) {
+    Column(modifier.clip(MaterialTheme.shapes.small).combinedClickable(onClick = onClick, onLongClick = { menu = true })) {
         Box {
             Paper(
                 Modifier
                     .fillMaxWidth()
-                    .aspectRatio(0.76f),
-                corner = 16,
+                    .aspectRatio(0.76f)
+                    .shadow(6.dp, RoundedCornerShape(10.dp), ambientColor = Color.Black.copy(alpha = 0.10f), spotColor = Color.Black.copy(alpha = 0.10f)),
+                corner = 10,
             ) {
                 document.ordered.firstOrNull()?.let { page ->
                     PageImage(page, Modifier.fillMaxSize(), contentScale = ContentScale.Crop, alignment = Alignment.TopCenter)
                 }
-                Pill(pluralStringResource(R.plurals.page_count, document.pages.size, document.pages.size), Modifier.align(Alignment.BottomEnd).padding(8.dp))
             }
             DropdownMenu(menu, onDismissRequest = { menu = false }, shape = MaterialTheme.shapes.medium) {
                 DropdownMenuItem(text = { Text(stringResource(R.string.action_rename)) }, leadingIcon = { Icon(Icons.Outlined.DriveFileRenameOutline, null) }, onClick = { menu = false; onRename() })
@@ -297,10 +303,16 @@ private fun DocumentCard(
                 )
             }
         }
-        Spacer(Modifier.height(10.dp))
-        Text(document.document.title, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
-        Spacer(Modifier.height(2.dp))
-        Text(formatDate(LocalContext.current, document.document.updatedAt), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Spacer(Modifier.height(12.dp))
+        Text(document.document.title, style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold), maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Spacer(Modifier.height(3.dp))
+        Text(
+            pluralStringResource(R.plurals.page_count, document.pages.size, document.pages.size) + "  ·  " + formatDate(LocalContext.current, document.document.updatedAt),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
     }
 }
 

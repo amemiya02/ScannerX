@@ -7,6 +7,20 @@ import app.scannerx.R
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.foundation.background
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -52,9 +66,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -150,7 +161,7 @@ fun DocumentScreen(documentId: String, onBack: () -> Unit, onOpenPage: (String) 
     ) { padding ->
         Box(Modifier.fillMaxSize().padding(top = padding.calculateTopPadding())) {
             if (document != null && pages.isEmpty() && document!!.pages.isEmpty()) {
-                EmptyState(Icons.Rounded.NoteAdd, stringResource(R.string.document_empty_title), stringResource(R.string.document_empty_message), Modifier.padding(top = 96.dp))
+                EmptyState(Icons.Rounded.NoteAdd, stringResource(R.string.document_empty_title), Modifier.padding(top = 96.dp))
             }
             LazyVerticalGrid(
                 columns = GridCells.Adaptive(150.dp),
@@ -173,10 +184,10 @@ fun DocumentScreen(documentId: String, onBack: () -> Unit, onOpenPage: (String) 
                                 Modifier
                                     .fillMaxWidth()
                                     .aspectRatio(0.74f)
-                                    .shadow(if (dragging) 16.dp else 0.dp, MaterialTheme.shapes.medium)
-                                    .clip(MaterialTheme.shapes.medium)
+                                    .shadow(if (dragging) 16.dp else 0.dp, RoundedCornerShape(10.dp))
+                                    .clip(RoundedCornerShape(10.dp))
                                     .clickable { onOpenPage(page.id) },
-                                corner = 16,
+                                corner = 10,
                             ) {
                                 PageImage(page, Modifier.fillMaxSize())
                             }
@@ -304,14 +315,7 @@ private fun ExportSheet(documentId: String, hasText: Boolean, onDismiss: () -> U
                 Spacer(Modifier.height(16.dp))
                 Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surfaceContainerLowest) {
                     Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Column(Modifier.weight(1f)) {
-                            Text(stringResource(R.string.export_searchable), style = MaterialTheme.typography.titleSmall)
-                            Text(
-                                if (hasText) stringResource(R.string.export_searchable_on) else stringResource(R.string.export_searchable_off),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
+                        Text(stringResource(R.string.export_searchable), Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
                         Switch(searchable, { searchable = it })
                     }
                 }
@@ -351,23 +355,48 @@ private fun ExportSheet(documentId: String, hasText: Boolean, onDismiss: () -> U
     }
 }
 
+/** 分段选择：浅灰底槽里滑动的白色滑块。 */
 @Composable
 fun <T> Segments(options: List<T>, selected: T, label: (T) -> Int, onSelect: (T) -> Unit) {
-    SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-        options.forEachIndexed { index, option ->
-            SegmentedButton(
-                selected = option == selected,
-                onClick = { onSelect(option) },
-                shape = SegmentedButtonDefaults.itemShape(index, options.size),
-                icon = {},
-                colors = SegmentedButtonDefaults.colors(
-                    activeContainerColor = MaterialTheme.colorScheme.primaryContainer,
-                    activeContentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                    inactiveContainerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
-                    activeBorderColor = MaterialTheme.colorScheme.outlineVariant,
-                    inactiveBorderColor = MaterialTheme.colorScheme.outlineVariant,
-                ),
-            ) { Text(stringResource(label(option)), maxLines = 1) }
+    val index = options.indexOf(selected).coerceAtLeast(0)
+    val position by animateFloatAsState(index.toFloat(), spring(dampingRatio = 0.85f, stiffness = 600f), label = "segment")
+    val dark = isSystemInDarkTheme()
+    val colors = MaterialTheme.colorScheme
+    val thumb = if (dark) Color(0xFF3A3A40) else Color.White
+    val edge = colors.outline.copy(alpha = if (dark) 0f else 0.22f)
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(12.dp))
+            .background(colors.surfaceContainerHigh)
+            .padding(3.dp)
+            .drawBehind {
+                val width = size.width / options.size
+                val corner = CornerRadius(9.dp.toPx())
+                val topLeft = Offset(width * position, 0f)
+                drawRoundRect(thumb, topLeft, Size(width, size.height), corner)
+                drawRoundRect(edge, topLeft, Size(width, size.height), corner, style = Stroke(0.5.dp.toPx()))
+            },
+    ) {
+        options.forEachIndexed { i, option ->
+            val active = i == index
+            Box(
+                Modifier
+                    .weight(1f)
+                    .heightIn(min = 36.dp)
+                    .clip(RoundedCornerShape(9.dp))
+                    .selectable(selected = active, role = Role.RadioButton, onClick = { onSelect(option) })
+                    .padding(horizontal = 6.dp, vertical = 8.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    stringResource(label(option)),
+                    style = MaterialTheme.typography.labelLarge.copy(fontWeight = if (active) FontWeight.SemiBold else FontWeight.Medium),
+                    color = if (active) colors.onSurface else colors.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
         }
     }
 }

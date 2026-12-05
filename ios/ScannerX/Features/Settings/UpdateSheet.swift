@@ -43,6 +43,7 @@ struct UpdateSheet: View {
                     Text("View release").font(.headline).frame(maxWidth: .infinity).padding(.vertical, 6)
                 }
                 .buttonStyle(.glassProminent)
+                .foregroundStyle(Color.onBrand)
                 Button("Later") { dismiss() }
                     .padding(.vertical, 6)
                 Button("Skip this version") {

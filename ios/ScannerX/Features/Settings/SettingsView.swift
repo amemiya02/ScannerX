@@ -24,11 +24,9 @@ struct SettingsView: View {
                     Picker("Filter for imported photos", selection: $photoFilter) {
                         ForEach(PageFilter.allCases) { Text($0.title).tag($0) }
                     }
-                    Toggle("Recognize text automatically", isOn: $autoOCR)
+                    Toggle("Recognize text automatically", isOn: $autoOCR).tint(Color.switchOn)
                 } header: {
                     Text("Import")
-                } footer: {
-                    Text("Recognized text powers search, copying, and searchable PDFs.")
                 }
 
                 Section("Export defaults") {
@@ -38,7 +36,7 @@ struct SettingsView: View {
                     Picker("Quality", selection: $quality) {
                         ForEach(ExportQuality.allCases) { Text($0.title).tag($0) }
                     }
-                    Toggle("Searchable PDF", isOn: $searchable)
+                    Toggle("Searchable PDF", isOn: $searchable).tint(Color.switchOn)
                 }
 
                 Section("Storage") {
@@ -47,23 +45,8 @@ struct SettingsView: View {
                 }
 
                 Section {
-                    Label {
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text("Fully on-device").font(.subheadline.weight(.semibold))
-                            Text("Scanning, text recognition, and PDF tools all run on this device. No account, no tracking. Your documents never leave it.")
-                                .font(.footnote)
-                                .foregroundStyle(.secondary)
-                        }
-                    } icon: {
-                        Image(systemName: "lock.shield.fill").foregroundStyle(.green)
-                    }
-                } header: {
-                    Text("About")
-                }
-
-                Section {
                     LabeledContent("Version", value: UpdateChecker.bundleVersion)
-                    Toggle("Check for updates automatically", isOn: $autoUpdateCheck)
+                    Toggle("Check for updates automatically", isOn: $autoUpdateCheck).tint(Color.switchOn)
                     Button {
                         Task { await updates.checkNow() }
                     } label: {
@@ -79,8 +62,6 @@ struct SettingsView: View {
                     }
                 } header: {
                     Text("Updates")
-                } footer: {
-                    Text("ScannerX asks GitHub for the latest version number, at most once a day. Nothing about you or your documents is sent. iOS doesn't let apps update themselves, so a new version opens on its release page.")
                 }
             }
             .navigationTitle("Settings")

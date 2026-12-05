@@ -19,14 +19,6 @@ enum PDFTool: String, CaseIterable, Identifiable, Hashable, Sendable {
             }
         }
 
-        var tint: Color {
-            switch self {
-            case .arrange: .accentColor
-            case .protect: .orange
-            case .convert: .teal
-            }
-        }
-
         var tools: [PDFTool] { PDFTool.allCases.filter { $0.group == self } }
     }
 
@@ -50,21 +42,6 @@ enum PDFTool: String, CaseIterable, Identifiable, Hashable, Sendable {
         case .toImages: String(localized: "PDF to images")
         case .fromImages: String(localized: "Images to PDF")
         case .extractText: String(localized: "Extract text")
-        }
-    }
-
-    var subtitle: String {
-        switch self {
-        case .merge: String(localized: "Combine files into one")
-        case .split: String(localized: "Extract or split pages")
-        case .organize: String(localized: "Reorder, rotate, delete")
-        case .compress: String(localized: "Reduce file size")
-        case .encrypt: String(localized: "Require a password to open")
-        case .decrypt: String(localized: "Remove a known password")
-        case .watermark: String(localized: "Stamp text on every page")
-        case .toImages: String(localized: "Export each page as JPEG")
-        case .fromImages: String(localized: "Turn photos into one PDF")
-        case .extractText: String(localized: "OCR for scanned pages")
         }
     }
 

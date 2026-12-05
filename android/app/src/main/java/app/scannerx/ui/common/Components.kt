@@ -91,23 +91,25 @@ fun Paper(modifier: Modifier = Modifier, corner: Int = 14, content: @Composable 
         modifier
             .clip(shape)
             .background(Color.White)
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, shape),
+            .border(0.5.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.35f), shape),
     ) { content() }
 }
 
 @Composable
-fun EmptyState(icon: ImageVector, title: String, message: String, modifier: Modifier = Modifier, action: (@Composable () -> Unit)? = null) {
+fun EmptyState(icon: ImageVector, title: String, modifier: Modifier = Modifier, message: String? = null, action: (@Composable () -> Unit)? = null) {
     Column(modifier.fillMaxWidth().padding(horizontal = 40.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Box(
-            Modifier.size(88.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primaryContainer),
+            Modifier.size(64.dp).clip(RoundedCornerShape(20.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(icon, null, Modifier.size(40.dp), tint = MaterialTheme.colorScheme.primary)
+            Icon(icon, null, Modifier.size(28.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        Spacer(Modifier.height(20.dp))
-        Text(title, style = MaterialTheme.typography.titleLarge)
-        Spacer(Modifier.height(8.dp))
-        Text(message, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+        Spacer(Modifier.height(18.dp))
+        Text(title, style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
+        if (message != null) {
+            Spacer(Modifier.height(6.dp))
+            Text(message, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+        }
         if (action != null) {
             Spacer(Modifier.height(24.dp))
             action()
@@ -148,22 +150,12 @@ fun ProgressOverlay(progress: Progress?) {
 
 @Composable
 fun SectionLabel(text: String, modifier: Modifier = Modifier) {
-    Text(text, modifier.padding(start = 4.dp, bottom = 8.dp), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    Text(text, modifier.padding(start = 4.dp, bottom = 10.dp), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
 }
 
 @Composable
 fun CardSurface(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
     Surface(modifier, shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surfaceContainerLowest, content = content)
-}
-
-@Composable
-fun Pill(text: String, modifier: Modifier = Modifier) {
-    Row(
-        modifier.clip(CircleShape).background(Color(0xCC14161F)).padding(horizontal = 8.dp, vertical = 3.dp),
-        horizontalArrangement = Arrangement.Center,
-    ) {
-        Text(text, style = MaterialTheme.typography.labelSmall, color = Color.White)
-    }
 }
 
 /** 双指缩放、平移、双击放大的容器。未放大时不消费单指拖动，外层的翻页手势照常工作。 */

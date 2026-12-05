@@ -106,6 +106,10 @@ struct RootView: View {
 }
 
 extension Color {
-    /// 品牌主色（墨水靛蓝），定义在资源目录的 AccentColor 中。
+    /// 品牌主色：墨色（深色模式下反白），定义在资源目录的 AccentColor 中。
     static let brand = Color("AccentColor")
+    /// 墨色按钮上的文字与图标颜色：浅色模式白、深色模式黑。
+    static let onBrand = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(white: 0.08, alpha: 1) : .white })
+    /// 开关打开时的轨道色：浅色模式墨色；深色模式用中灰，否则白色滑块会和轨道混在一起。
+    static let switchOn = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? .systemGray : UIColor(red: 0.09, green: 0.09, blue: 0.102, alpha: 1) })
 }

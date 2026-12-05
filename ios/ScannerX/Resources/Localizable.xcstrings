@@ -133,16 +133,6 @@
         }
       }
     },
-    "About": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "关于"
-          }
-        }
-      }
-    },
     "Add": {
       "localizations": {
         "zh-Hans": {
@@ -189,16 +179,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "添加水印"
-          }
-        }
-      }
-    },
-    "Adds an invisible layer of recognized text, so the PDF can be searched, selected, and copied.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "开启后会在页面上叠加一层不可见的识别文字，导出的 PDF 可以搜索、选中和复制。"
           }
         }
       }
@@ -409,16 +389,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "关闭"
-          }
-        }
-      }
-    },
-    "Combine files into one": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "多个文件合为一个"
           }
         }
       }
@@ -723,16 +693,6 @@
         }
       }
     },
-    "Each page is exported as a JPEG image.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "每一页导出为一张 JPEG 图片。"
-          }
-        }
-      }
-    },
     "Encrypt": {
       "localizations": {
         "zh-Hans": {
@@ -803,16 +763,6 @@
         }
       }
     },
-    "Export each page as JPEG": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "每页导出为 JPEG"
-          }
-        }
-      }
-    },
     "Export failed": {
       "localizations": {
         "zh-Hans": {
@@ -857,26 +807,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "已导出 %lld 张图片"
-          }
-        }
-      }
-    },
-    "Exports the recognized text of every page as plain text.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "导出全部页面识别出的文字（纯文本）。"
-          }
-        }
-      }
-    },
-    "Extract or split pages": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "按页码提取或逐页拆开"
           }
         }
       }
@@ -929,16 +859,6 @@
         }
       }
     },
-    "Files are processed on this device and never uploaded.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "所有文件都在本机处理，不会上传。"
-          }
-        }
-      }
-    },
     "Filter for imported photos": {
       "localizations": {
         "zh-Hans": {
@@ -975,16 +895,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "整张图片"
-          }
-        }
-      }
-    },
-    "Fully on-device": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "完全本地"
           }
         }
       }
@@ -1219,16 +1129,6 @@
         }
       }
     },
-    "OCR for scanned pages": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "扫描件自动 OCR"
-          }
-        }
-      }
-    },
     "OK": {
       "localizations": {
         "zh-Hans": {
@@ -1369,16 +1269,6 @@
         }
       }
     },
-    "Passwords can't be recovered. If you forget it, the file can't be opened.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "密码无法找回，忘记后将无法打开这个文件。"
-          }
-        }
-      }
-    },
     "Passwords don't match.": {
       "localizations": {
         "zh-Hans": {
@@ -1469,16 +1359,6 @@
         }
       }
     },
-    "Recognized text powers search, copying, and searchable PDFs.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "识别出的文字用于搜索、拷贝和生成可搜索的 PDF。"
-          }
-        }
-      }
-    },
     "Recognizing…": {
       "localizations": {
         "zh-Hans": {
@@ -1489,32 +1369,12 @@
         }
       }
     },
-    "Reduce file size": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "减小文件体积"
-          }
-        }
-      }
-    },
     "Remove": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "移除"
-          }
-        }
-      }
-    },
-    "Remove a known password": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "移除已知的打开密码"
           }
         }
       }
@@ -1535,26 +1395,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "重命名"
-          }
-        }
-      }
-    },
-    "Reorder, rotate, delete": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "排序、旋转、删除页面"
-          }
-        }
-      }
-    },
-    "Require a password to open": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "打开时需要输入密码"
           }
         }
       }
@@ -1659,32 +1499,12 @@
         }
       }
     },
-    "Scan paper documents, or import from Photos and Files.\nEverything is processed on this device.": {
+    "Scan paper documents, or import from Photos and Files.": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "扫描纸质文件，或从相册与文件导入。\n所有处理都在这台设备上完成。"
-          }
-        }
-      }
-    },
-    "ScannerX asks GitHub for the latest version number, at most once a day. Nothing about you or your documents is sent. iOS doesn't let apps update themselves, so a new version opens on its release page.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ScannerX 每天最多向 GitHub 查询一次最新版本号，不会发送任何关于你或文档的信息。iOS 不允许应用自行更新，因此新版本会在发布页打开。"
-          }
-        }
-      }
-    },
-    "Scanning, text recognition, and PDF tools all run on this device. No account, no tracking. Your documents never leave it.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "扫描、文字识别与 PDF 处理全部在这台设备上完成。无需账号，不收集数据，文档不会离开这台设备。"
+            "value": "扫描纸质文件，或从相册与文件导入。"
           }
         }
       }
@@ -1837,16 +1657,6 @@
         }
       }
     },
-    "Stamp text on every page": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "在每一页叠加文字"
-          }
-        }
-      }
-    },
     "Storage": {
       "localizations": {
         "zh-Hans": {
@@ -1963,16 +1773,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "长按并拖动可以调整合并顺序。"
-          }
-        }
-      }
-    },
-    "Turn photos into one PDF": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "把照片合成一份 PDF"
           }
         }
       }

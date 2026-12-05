@@ -128,9 +128,10 @@ struct LibraryView: View {
                     .font(.system(size: 24, weight: .semibold))
                     .frame(width: 44, height: 44)
                     .buttonStyle(.glassProminent)
+                    .foregroundStyle(Color.onBrand)
                     .buttonBorderShape(.circle)
                     .controlSize(.large)
-                    .shadow(color: Color.brand.opacity(0.35), radius: 14, y: 6)
+                    .shadow(color: .black.opacity(0.18), radius: 12, y: 5)
                     .padding(.trailing, 20)
                     .padding(.bottom, 14)
                     .accessibilityIdentifier("scanFab")
@@ -148,6 +149,7 @@ struct LibraryView: View {
                 .padding(.vertical, 6)
         }
         .buttonStyle(.glassProminent)
+        .foregroundStyle(Color.onBrand)
         .buttonBorderShape(.capsule)
         .controlSize(.large)
         .accessibilityIdentifier("scanButton")
@@ -177,7 +179,7 @@ struct LibraryView: View {
             }
             VStack(spacing: 8) {
                 Text("No documents yet").font(.title2.weight(.semibold))
-                Text("Scan paper documents, or import from Photos and Files.\nEverything is processed on this device.")
+                Text("Scan paper documents, or import from Photos and Files.")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
@@ -257,22 +259,19 @@ struct DocumentCard: View {
                         PageImage(page: cover, maxPixel: 520, contentMode: .fill)
                     }
                 }
-                .paper(cornerRadius: 12)
-                .overlay(alignment: .bottomTrailing) {
-                    Text("\(pages.count) pages")
-                        .font(.caption2.weight(.semibold).monospacedDigit())
-                        .padding(.horizontal, 8)
-                        .padding(.vertical, 4)
-                        .background(.regularMaterial, in: .capsule)
-                        .padding(8)
-                }
-            VStack(alignment: .leading, spacing: 2) {
+                .paper(cornerRadius: 10)
+            VStack(alignment: .leading, spacing: 3) {
                 Text(document.title)
                     .font(.subheadline.weight(.semibold))
                     .lineLimit(1)
-                Text(document.updatedAt.formatted(.relative(presentation: .named)))
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+                HStack(spacing: 5) {
+                    Text("\(pages.count) pages")
+                    Text(verbatim: "·")
+                    Text(document.updatedAt.formatted(.relative(presentation: .named)))
+                }
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
             }
             .padding(.horizontal, 2)
         }

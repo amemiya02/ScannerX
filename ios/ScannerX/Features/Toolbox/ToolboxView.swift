@@ -27,11 +27,6 @@ struct ToolboxView: View {
                             }
                         }
                     }
-                    Label("Files are processed on this device and never uploaded.", systemImage: "lock.shield")
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                        .frame(maxWidth: .infinity)
-                        .padding(.top, 4)
                 }
                 .padding(.horizontal, 20)
                 .padding(.top, 8)
@@ -51,17 +46,10 @@ private struct ToolCard: View {
         VStack(alignment: .leading, spacing: 14) {
             Image(systemName: tool.symbol)
                 .font(.system(size: 19, weight: .medium))
-                .foregroundStyle(tool.group.tint)
+                .foregroundStyle(.primary)
                 .frame(width: 42, height: 42)
-                .background(tool.group.tint.opacity(0.13), in: .rect(cornerRadius: 12))
-            VStack(alignment: .leading, spacing: 3) {
-                Text(tool.title).font(.subheadline.weight(.semibold))
-                Text(tool.subtitle)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.85)
-            }
+                .background(Color(.tertiarySystemFill), in: .rect(cornerRadius: 12))
+            Text(tool.title).font(.subheadline.weight(.semibold))
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -126,7 +114,7 @@ struct ToolView: View {
             } label: {
                 Group {
                     if isRunning {
-                        ProgressView().tint(.white)
+                        ProgressView().tint(Color.onBrand)
                     } else {
                         Text(tool.actionTitle).font(.headline)
                     }
@@ -135,6 +123,7 @@ struct ToolView: View {
                 .padding(.vertical, 6)
             }
             .buttonStyle(.glassProminent)
+            .foregroundStyle(Color.onBrand)
             .controlSize(.large)
             .disabled(!canRun || isRunning)
             .padding(.horizontal, 20)
@@ -356,7 +345,6 @@ struct ToolView: View {
             if !confirmPassword.isEmpty, job.password != confirmPassword {
                 footnote("Passwords don't match.", color: .red)
             } else {
-                footnote("Passwords can't be recovered. If you forget it, the file can't be opened.")
             }
         case .decrypt:
             Card {
@@ -366,7 +354,7 @@ struct ToolView: View {
             Card {
                 TextField("Watermark text, e.g. Internal use only", text: $job.watermark.text)
                 Divider()
-                Toggle("Tile across the page", isOn: $job.watermark.tiled)
+                Toggle("Tile across the page", isOn: $job.watermark.tiled).tint(Color.switchOn)
                 Divider()
                 HStack {
                     Text("Opacity")
@@ -647,7 +635,7 @@ struct ToolResultView: View {
                 VStack(spacing: 8) {
                     Image(systemName: "checkmark.circle.fill")
                         .font(.system(size: 46))
-                        .foregroundStyle(.green)
+                        .foregroundStyle(.primary)
                         .symbolEffect(.bounce, value: outcome.id)
                     Text("Done").font(.title3.weight(.semibold))
                     if let note = outcome.note {
@@ -738,6 +726,7 @@ struct ToolResultView: View {
                         .padding(.vertical, 6)
                 }
                 .buttonStyle(.glassProminent)
+                .foregroundStyle(Color.onBrand)
             }
             .controlSize(.large)
             .padding(.horizontal, 20)
